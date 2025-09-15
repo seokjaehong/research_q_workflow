@@ -1,0 +1,180 @@
+{
+  "workflow": {
+    "id": 1,
+    "title": "브랜드 인지도 조사",
+    "description": "소비자 브랜드 인지도 및 선호도 조사를 위한 설문",
+    "workflow_data": {
+      "nodes": [
+        {
+          "id": "node_start",
+          "title": "연령대 확인",
+          "question_text": "귀하의 연령대는 어떻게 되십니까?",
+          "type": "mcq",
+          "options": [
+            {
+              "id": "opt_age_20s",
+              "label": "20-29세",
+              "next_node_id": "node_brand_awareness",
+              "stop": false
+            },
+            {
+              "id": "opt_age_30s",
+              "label": "30-39세", 
+              "next_node_id": "node_brand_awareness",
+              "stop": false
+            },
+            {
+              "id": "opt_age_40plus",
+              "label": "40세 이상",
+              "next_node_id": "node_end_survey",
+              "stop": true
+            },
+            {
+              "id": "opt_age_under20",
+              "label": "20세 미만",
+              "next_node_id": null,
+              "stop": true
+            }
+          ],
+          "meta": {
+            "x": 100,
+            "y": 100,
+            "width": 280,
+            "height": 180
+          }
+        },
+        {
+          "id": "node_brand_awareness",
+          "title": "브랜드 인지도",
+          "question_text": "다음 중 알고 계시는 브랜드를 모두 선택해주세요.",
+          "type": "mcq",
+          "options": [
+            {
+              "id": "opt_brand_a",
+              "label": "브랜드 A",
+              "next_node_id": "node_preference",
+              "stop": false
+            },
+            {
+              "id": "opt_brand_b",
+              "label": "브랜드 B",
+              "next_node_id": "node_preference", 
+              "stop": false
+            },
+            {
+              "id": "opt_brand_c",
+              "label": "브랜드 C",
+              "next_node_id": "node_preference",
+              "stop": false
+            },
+            {
+              "id": "opt_no_brand",
+              "label": "모르는 브랜드만 있음",
+              "next_node_id": null,
+              "stop": true
+            }
+          ],
+          "meta": {
+            "x": 450,
+            "y": 100,
+            "width": 300,
+            "height": 200
+          }
+        },
+        {
+          "id": "node_preference",
+          "title": "브랜드 선호 이유",
+          "question_text": "위에서 선택한 브랜드를 선호하는 이유를 자세히 설명해주세요.",
+          "type": "open",
+          "options": [],
+          "meta": {
+            "x": 800,
+            "y": 100,
+            "width": 280,
+            "height": 150
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge_start_to_awareness",
+          "source": "node_start",
+          "target": "node_brand_awareness"
+        },
+        {
+          "id": "edge_awareness_to_preference", 
+          "source": "node_brand_awareness",
+          "target": "node_preference"
+        }
+      ]
+    }
+  },
+  "api_examples": {
+    "create_workflow": {
+      "method": "POST",
+      "url": "/api/workflows/",
+      "request_body": {
+        "title": "브랜드 인지도 조사",
+        "description": "소비자 브랜드 인지도 및 선호도 조사를 위한 설문",
+        "workflow_data": "... (위의 workflow_data 객체)"
+      }
+    },
+    "update_workflow": {
+      "method": "PUT", 
+      "url": "/api/workflows/1/",
+      "request_body": {
+        "title": "브랜드 인지도 조사 (수정됨)",
+        "workflow_data": "... (수정된 workflow_data)"
+      }
+    },
+    "get_workflow": {
+      "method": "GET",
+      "url": "/api/workflows/1/",
+      "response": {
+        "id": 1,
+        "title": "브랜드 인지도 조사",
+        "description": "소비자 브랜드 인지도 및 선호도 조사를 위한 설문",
+        "owner": 1,
+        "owner_username": "researcher",
+        "workflow_data": "... (workflow_data 객체)",
+        "created_at": "2024-01-15T10:30:00Z",
+        "updated_at": "2024-01-15T14:22:00Z",
+        "is_active": true,
+        "version": 2,
+        "node_count": 3
+      }
+    }
+  },
+  "reactflow_integration": {
+    "description": "ReactFlow에서 사용되는 노드/엣지 변환 예시",
+    "reactflow_nodes": [
+      {
+        "id": "node_start",
+        "type": "question",
+        "position": { "x": 100, "y": 100 },
+        "data": {
+          "title": "연령대 확인",
+          "questionText": "귀하의 연령대는 어떻게 되십니까?",
+          "questionType": "mcq",
+          "options": [
+            {
+              "id": "opt_age_20s",
+              "label": "20-29세",
+              "next_node_id": "node_brand_awareness",
+              "stop": false
+            }
+          ]
+        }
+      }
+    ],
+    "reactflow_edges": [
+      {
+        "id": "edge_start_to_awareness",
+        "source": "node_start",
+        "target": "node_brand_awareness",
+        "type": "smoothstep",
+        "markerEnd": { "type": "arrowclosed" }
+      }
+    ]
+  }
+}
